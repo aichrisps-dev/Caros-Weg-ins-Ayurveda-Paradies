@@ -25,7 +25,7 @@
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
-      padding: 8px;
+      padding: 6px;
     }
     h1, h2, h3, .font-display { font-family: 'Fredoka', sans-serif; }
     .comic-card {
@@ -36,13 +36,13 @@
     }
     .comic-btn {
       border: 3px solid #0f172a;
-      border-radius: 18px;
-      box-shadow: 0 5px 0 #0f172a;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 #0f172a;
       transition: transform 0.08s ease, box-shadow 0.08s ease;
       touch-action: manipulation;
     }
     .comic-btn:active {
-      transform: translateY(4px);
+      transform: translateY(3px);
       box-shadow: 0 1px 0 #0f172a;
     }
     .overlay-panel {
@@ -56,8 +56,8 @@
       width: 100%;
       max-width: 1024px;
       aspect-ratio: 16 / 9;
-      max-height: 92dvh;
-      border-radius: 24px;
+      max-height: 94dvh;
+      border-radius: 22px;
       overflow: hidden;
       border: 4px solid #0f172a;
       box-shadow: 0 16px 48px rgba(0,0,0,0.6);
@@ -66,7 +66,7 @@
     @media (max-width: 640px) and (orientation: portrait) {
       #game-wrap {
         aspect-ratio: auto;
-        height: 94dvh;
+        height: 95dvh;
         border-radius: 16px;
         border-width: 3px;
         display: flex;
@@ -98,57 +98,55 @@
 <div id="game-wrap">
   <canvas id="gameCanvas"></canvas>
 
-  <!-- HUD -->
-  <div id="hud" class="hidden absolute top-3 left-3 right-3 flex items-start justify-between gap-2 z-10">
-    <div class="flex flex-col gap-1.5 pointer-events-none">
-      <div class="flex items-center gap-2 bg-white/95 border-2 border-slate-900 rounded-2xl px-3 py-1.5 shadow">
-        <span id="hud-hearts" class="text-sm sm:text-base tracking-tight">❤️❤️❤️</span>
-        <span class="h-4 w-0.5 bg-slate-300"></span>
-        <span id="hud-level" class="text-xs sm:text-sm font-black text-slate-800">Level 1: Gerontopsychiatrie</span>
+  <!-- HUD (KOMPAKT FÜR ALLE HANDYS) -->
+  <div id="hud" class="hidden absolute top-2 left-2 right-2 flex flex-col gap-1.5 z-10 pointer-events-none">
+    <div class="flex items-center justify-between gap-1.5 flex-wrap">
+      <div class="flex items-center gap-1.5 bg-white/95 border-2 border-slate-900 rounded-xl px-2.5 py-1 shadow min-w-0">
+        <span id="hud-hearts" class="text-xs sm:text-sm tracking-tight whitespace-nowrap">❤️×15</span>
+        <span class="h-3.5 w-0.5 bg-slate-300 shrink-0"></span>
+        <span id="hud-level" class="text-[11px] sm:text-sm font-black text-slate-800 truncate">Level 1: Gerontopsychiatrie</span>
       </div>
-      <div class="w-44 sm:w-64 h-3.5 bg-white/95 border-2 border-slate-900 rounded-full overflow-hidden shadow">
-        <div id="hud-progress" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-150" style="width: 0%"></div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-stop-demo" class="hidden pointer-events-auto comic-btn bg-sky-200 hover:bg-sky-100 text-slate-900 px-2 py-1 text-[11px] sm:text-xs font-black cursor-pointer">
+          🤖 Ende
+        </button>
+        <div class="bg-amber-100/95 border-2 border-slate-900 rounded-xl px-2 py-1 shadow text-[11px] sm:text-sm font-black text-slate-900 whitespace-nowrap">
+          🪷 <span id="hud-items">0/5</span>
+        </div>
+        <div class="bg-white/95 border-2 border-slate-900 rounded-xl px-2 py-1 shadow text-[11px] sm:text-sm font-black text-slate-900 whitespace-nowrap">
+          ⭐ <span id="hud-score">0</span>
+        </div>
       </div>
     </div>
 
-    <div class="flex items-center gap-2">
-      <button id="btn-stop-demo" class="hidden comic-btn bg-sky-200 hover:bg-sky-100 text-slate-900 px-3 py-1.5 text-xs sm:text-sm font-black cursor-pointer">
-        🤖 Demo beenden
-      </button>
-      <div class="bg-amber-100/95 border-2 border-slate-900 rounded-2xl px-3 py-1.5 shadow text-xs sm:text-sm font-black text-slate-900 pointer-events-none">
-        🪷 <span id="hud-items">0/5</span> Items
-      </div>
-      <div class="bg-white/95 border-2 border-slate-900 rounded-2xl px-3 py-1.5 shadow text-xs sm:text-sm font-black text-slate-900 pointer-events-none">
-        ⭐ <span id="hud-score">0</span>
-      </div>
+    <div class="w-40 sm:w-64 h-3 bg-white/95 border-2 border-slate-900 rounded-full overflow-hidden shadow">
+      <div id="hud-progress" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-150" style="width: 0%"></div>
     </div>
   </div>
 
-  <!-- AYURVEDA BELOHNUNGS-BANNER -->
-  <div id="ayurveda-banner" class="hidden absolute top-16 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-3 border-slate-900 rounded-2xl px-5 py-2 shadow-xl pointer-events-none z-10 flex items-center gap-3 whitespace-nowrap">
-    <span id="banner-emoji" class="text-4xl leading-none">🌶️</span>
-    <span id="banner-text" class="text-sm sm:text-lg font-black text-slate-900">+1 Ayurveda-Item: Chili!</span>
+  <!-- AYURVEDA BELOHNUNGS-BANNER (ETWAS KLEINER) -->
+  <div id="ayurveda-banner" class="hidden absolute top-14 sm:top-16 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-2 border-slate-900 rounded-xl px-3.5 py-1 shadow-lg pointer-events-none z-10 flex items-center gap-2 whitespace-nowrap">
+    <span id="banner-emoji" class="text-2xl leading-none">🌶️</span>
+    <span id="banner-text" class="text-xs sm:text-sm font-black text-slate-900">+1 Ayurveda-Item: Chili!</span>
   </div>
 
-  <!-- TOUCH / ACTION BUTTONS (ETWAS WEITER VOM RAND WEG) -->
-  <div id="controls" class="hidden absolute bottom-4 left-5 right-5 flex items-end justify-between gap-2 z-10">
-    <button id="btn-jump" class="comic-btn bg-sky-300 hover:bg-sky-200 text-slate-900 px-4 sm:px-6 py-3 sm:py-3.5 font-black text-sm sm:text-base flex items-center gap-2">
-      <span class="text-xl">⬆️</span>
-      <span>Springen <span class="hidden sm:inline opacity-70">[Leertaste]</span></span>
+  <!-- TOUCH / ACTION BUTTONS (ALLE 3 IMMER SICHTBAR) -->
+  <div id="controls" class="hidden absolute bottom-3 left-3 right-3 flex items-stretch justify-between gap-2 z-10">
+    <button id="btn-jump" class="comic-btn flex-1 bg-sky-300 hover:bg-sky-200 text-slate-900 px-2 sm:px-5 py-2.5 sm:py-3 font-black text-xs sm:text-base flex items-center justify-center gap-1 whitespace-nowrap">
+      <span class="text-base sm:text-xl">⬆️</span>
+      <span>Springen</span>
     </button>
 
-    <div class="flex items-center gap-2">
-      <button id="btn-feed" class="comic-btn bg-pink-300 hover:bg-pink-200 text-slate-900 px-3.5 sm:px-5 py-3 sm:py-3.5 font-black text-sm sm:text-base flex items-center gap-1.5">
-        <span id="feed-icon" class="text-xl">🍲</span>
-        <span id="feed-label">Füttern</span>
-        <span class="hidden sm:inline opacity-70">[F]</span>
-      </button>
-      <button id="btn-syringe" class="comic-btn bg-rose-300 hover:bg-rose-200 text-slate-900 px-3.5 sm:px-5 py-3 sm:py-3.5 font-black text-sm sm:text-base flex items-center gap-1.5">
-        <span id="syr-icon" class="text-xl">💉</span>
-        <span id="syr-label">Spritze</span>
-        <span class="hidden sm:inline opacity-70">[E]</span>
-      </button>
-    </div>
+    <button id="btn-feed" class="comic-btn flex-1 bg-pink-300 hover:bg-pink-200 text-slate-900 px-2 sm:px-5 py-2.5 sm:py-3 font-black text-xs sm:text-base flex items-center justify-center gap-1 whitespace-nowrap">
+      <span id="feed-icon" class="text-base sm:text-xl">🍲</span>
+      <span id="feed-label">Füttern</span>
+    </button>
+
+    <button id="btn-syringe" class="comic-btn flex-1 bg-rose-300 hover:bg-rose-200 text-slate-900 px-2 sm:px-5 py-2.5 sm:py-3 font-black text-xs sm:text-base flex items-center justify-center gap-1 whitespace-nowrap">
+      <span id="syr-icon" class="text-base sm:text-xl">💉</span>
+      <span id="syr-label">Spritze</span>
+    </button>
   </div>
 
   <!-- STARTBILDSCHIRM -->
@@ -221,7 +219,7 @@
       <div class="text-5xl mb-2">💆‍♀️🪷🐅</div>
       <h2 class="text-3xl font-bold text-emerald-700 mb-1">Namaste, Caro!</h2>
       <p class="text-slate-700 font-bold text-sm sm:text-base mb-4">
-        <b>Endlich Feierabend!</b> Du hast wütende Patienten besänftigt, Krokodilen vorbildlich die Zähne gepflegt, den Nashornvogel gestalkt und dem Tiger Hallo gesagt. Jetzt heißt es: Handy auf Flugmodus, warmes Öl auf die Stirn und <b>drei Wochen die Füße hochlegen!</b>
+        <b>Geschafft!</b> Du hast die Schicht und den Dschungel überlebt. Jetzt darfst du <b>16 Tage Ayurveda</b> genießen, bis du von außen glänzt und von innen leuchtest!
       </p>
       <div class="bg-white border-2 border-slate-900 rounded-2xl p-3 mb-5 grid grid-cols-3 gap-2 text-xs sm:text-sm font-extrabold">
         <div><div class="text-slate-500">Punkte</div><div id="vic-score" class="text-lg text-slate-900">0</div></div>
@@ -356,7 +354,7 @@
   let tigerSpawned = false;
 
   const player = {
-    x: 150, y: GROUND_Y, w: 54, h: 104,
+    x: 150, y: GROUND_Y, w: 60, h: 112,
     vy: 0, grounded: true, invuln: 0,
     actionFlash: 0, actionEmoji: ''
   };
@@ -368,7 +366,7 @@
 
   // === HUD & BANNER ===
   function updateHUD() {
-    document.getElementById('hud-hearts').textContent = lives > 8 ? `❤️ × ${lives}` : '❤️'.repeat(Math.max(0, lives));
+    document.getElementById('hud-hearts').textContent = lives > 8 ? `❤️×${lives}` : '❤️'.repeat(Math.max(0, lives));
     document.getElementById('hud-level').textContent = LEVEL_INFO[level].name;
     document.getElementById('hud-items').textContent = `${levelItems}/${LEVEL_INFO[level].minItems}`;
     document.getElementById('hud-score').textContent = Math.floor(score);
@@ -401,7 +399,7 @@
     document.getElementById('banner-emoji').textContent = item.emoji;
     document.getElementById('banner-text').textContent = `+1 Ayurveda-Item: ${item.name}!`;
     document.getElementById('ayurveda-banner').classList.remove('hidden');
-    bannerTimer = 2.8;
+    bannerTimer = 2.6;
   }
 
   function awardAyurvedaItem(x, y, targetObj = null) {
@@ -476,7 +474,7 @@
 
     if (level === 2) {
       patients.push({
-        x: VW - 120, y: 225, w: 92, h: 72,
+        x: VW - 120, y: 225, w: 100, h: 80,
         type: 'bird', calmed: false, timingPhase: 0, rewardItem: null
       });
     }
@@ -497,7 +495,7 @@
     if (state !== 'playing') return;
     Sound.init();
     if (player.grounded) {
-      player.vy = -660;
+      player.vy = -680;
       player.grounded = false;
       Sound.jump();
     }
@@ -521,7 +519,7 @@
           }
         }
       }
-      if (!hit && !isDemo) addFloatingText(player.x + 20, player.y - 130, '❌ Daneben!', '#f87171');
+      if (!hit && !isDemo) addFloatingText(player.x + 20, player.y - 140, '❌ Daneben!', '#f87171');
       return;
     }
 
@@ -531,10 +529,10 @@
     for (const p of patients) {
       if (p.type === 'sweet' && !p.calmed) {
         const dx = (p.x + p.w / 2) - (player.x + player.w / 2);
-        if (Math.abs(dx) < 250) {
+        if (Math.abs(dx) < 260) {
           p.calmed = true;
           hit = true;
-          awardAyurvedaItem(p.x + p.w / 2, p.y - 110, p);
+          awardAyurvedaItem(p.x + p.w / 2, p.y - 120, p);
           break;
         }
       }
@@ -555,12 +553,12 @@
           if (Math.abs(dx) < 280) {
             p.calmed = true;
             hit = true;
-            awardAyurvedaItem(p.x + p.w / 2, p.y - 90, p);
+            awardAyurvedaItem(p.x + p.w / 2, p.y - 100, p);
             break;
           }
         }
       }
-      if (!hit && !isDemo) addFloatingText(player.x + 20, player.y - 130, '❌ Daneben!', '#f87171');
+      if (!hit && !isDemo) addFloatingText(player.x + 20, player.y - 140, '❌ Daneben!', '#f87171');
       return;
     }
 
@@ -570,11 +568,11 @@
     for (const p of patients) {
       if (p.type === 'angry' && !p.calmed) {
         const dx = (p.x + p.w / 2) - (player.x + player.w / 2);
-        if (Math.abs(dx) < 250) {
+        if (Math.abs(dx) < 260) {
           p.calmed = true;
           hit = true;
           Sound.syringe();
-          awardAyurvedaItem(p.x + p.w / 2, p.y - 110, p);
+          awardAyurvedaItem(p.x + p.w / 2, p.y - 120, p);
           break;
         }
       }
@@ -587,7 +585,7 @@
     lives--;
     player.invuln = 1.2;
     Sound.hit();
-    addFloatingText(player.x + 20, player.y - 130, reason, '#f87171');
+    addFloatingText(player.x + 20, player.y - 140, reason, '#f87171');
     updateHUD();
     if (level === 1) {
       hospitalMistakes++;
@@ -622,7 +620,7 @@
       const dist = o.x - (player.x + player.w);
       if (dist > 0 && dist < 130 && player.grounded) {
         tryJump();
-        addFloatingText(player.x + 30, player.y - 140, '⬆️ Springen!', '#38bdf8');
+        addFloatingText(player.x + 30, player.y - 150, '⬆️ Springen!', '#38bdf8');
         demoCooldown = 0.25;
         return;
       }
@@ -630,7 +628,7 @@
     for (const p of patients) {
       if (p.calmed) continue;
       const dx = (p.x + p.w / 2) - (player.x + player.w / 2);
-      if (dx > 0 && dx < 200) {
+      if (dx > 0 && dx < 210) {
         if (p.type === 'sweet' || p.type === 'bird') {
           triggerFeedAction();
           demoCooldown = 0.35;
@@ -651,13 +649,13 @@
       if (r < 0.4) {
         const hRand = Math.random();
         const kind = hRand < 0.65 ? 'bed' : (hRand < 0.9 ? 'walker' : 'puddle');
-        const w = kind === 'bed' ? 110 : (kind === 'walker' ? 58 : 96);
-        const h = kind === 'bed' ? 66 : (kind === 'walker' ? 68 : 20);
+        const w = kind === 'bed' ? 124 : (kind === 'walker' ? 68 : 112);
+        const h = kind === 'bed' ? 76 : (kind === 'walker' ? 76 : 24);
         obstacles.push({ x: VW + 60, y: GROUND_Y, w, h, kind, passed: false });
       } else {
         const pKind = Math.random() < 0.55 ? 'angry' : 'sweet';
         patients.push({
-          x: VW + 60, y: GROUND_Y, w: 66, h: 120,
+          x: VW + 60, y: GROUND_Y, w: 74, h: 132,
           type: pKind, calmed: false, timingPhase: Math.random() * Math.PI * 2, rewardItem: null
         });
       }
@@ -665,21 +663,21 @@
       if (distance > LEVEL_INFO[2].targetDist - 1400 && levelItems >= LEVEL_INFO[2].minItems) {
         if (!tigerSpawned) {
           tigerSpawned = true;
-          obstacles.push({ x: VW + 60, y: GROUND_Y, w: 120, h: 96, kind: 'tiger', passed: false });
+          obstacles.push({ x: VW + 60, y: GROUND_Y, w: 132, h: 108, kind: 'tiger', passed: false });
         }
         return;
       }
       const r = Math.random();
       if (r < 0.28) {
-        obstacles.push({ x: VW + 60, y: GROUND_Y, w: 118, h: 96, kind: 'elephant', passed: false });
+        obstacles.push({ x: VW + 60, y: GROUND_Y, w: 132, h: 108, kind: 'elephant', passed: false });
       } else if (r < 0.66) {
         patients.push({
-          x: VW + 60, y: 185 + Math.random() * 90, w: 92, h: 72,
+          x: VW + 60, y: 185 + Math.random() * 90, w: 104, h: 82,
           type: 'bird', calmed: false, timingPhase: Math.random() * Math.PI * 2, rewardItem: null
         });
       } else {
         patients.push({
-          x: VW + 60, y: GROUND_Y, w: 140, h: 78,
+          x: VW + 60, y: GROUND_Y, w: 152, h: 88,
           type: 'croc', calmed: false, timingPhase: Math.random() * Math.PI * 2, rewardItem: null
         });
       }
@@ -715,7 +713,7 @@
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
       spawnEntity();
-      spawnTimer = 1.5 + Math.random() * 0.65;
+      spawnTimer = 1.55 + Math.random() * 0.65;
     }
 
     for (const o of obstacles) {
@@ -727,7 +725,7 @@
         damagePlayer(o.kind === 'elephant' ? '🐘 Autsch!' : 'Autsch!');
       }
     }
-    obstacles = obstacles.filter(o => o.x + o.w > -90);
+    obstacles = obstacles.filter(o => o.x + o.w > -100);
 
     for (const p of patients) {
       p.x -= speed * dt;
@@ -738,7 +736,7 @@
         damagePlayer(p.type === 'croc' ? '🦷 Schnapp!' : 'Autsch!');
       }
     }
-    patients = patients.filter(p => p.x + p.w > -160);
+    patients = patients.filter(p => p.x + p.w > -180);
 
     for (const pt of particles) {
       pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += 450 * dt; pt.life -= dt;
@@ -820,7 +818,7 @@
     ctx.save();
     if (player.invuln > 0 && Math.floor(worldTime * 16) % 2 === 0) ctx.globalAlpha = 0.5;
     ctx.translate(player.x + 23, player.y);
-    ctx.scale(1.3, 1.3);
+    ctx.scale(1.4, 1.4);
 
     if (level === 2) {
       ctx.fillStyle = '#15803d';
@@ -896,14 +894,14 @@
       if (p.type === 'bird') {
         ctx.save();
         const flap = Math.sin(worldTime * 14 + p.timingPhase) * 8;
-        ctx.font = '102px sans-serif';
+        ctx.font = '116px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('🦜', cx, py + flap);
         if (p.calmed) {
           const rewardLabel = p.rewardItem ? `✓ +1 ${p.rewardItem.emoji}` : '✓ Erspäht!';
-          drawBadge(rewardLabel, cx, py - 84 + flap, '#dcfce7', '#166534');
+          drawBadge(rewardLabel, cx, py - 96 + flap, '#dcfce7', '#166534');
         } else {
-          drawBadge('Nashornvogel [F] 🔭', cx, py - 86 + flap, '#fef9c3', '#0f172a');
+          drawBadge('Nashornvogel [F] 🔭', cx, py - 98 + flap, '#fef9c3', '#0f172a');
         }
         ctx.restore();
         continue;
@@ -915,8 +913,8 @@
         const mouthWideOpen = (dx < 260 && !p.calmed) || (player.actionFlash > 0 && player.actionEmoji === '🦷');
 
         if (mouthWideOpen) {
-          ctx.translate(cx, py - 40);
-          ctx.scale(1.2, 1.2);
+          ctx.translate(cx, py - 46);
+          ctx.scale(1.32, 1.32);
           ctx.fillStyle = '#15803d';
           ctx.strokeStyle = '#0f172a';
           ctx.lineWidth = 3;
@@ -969,7 +967,7 @@
           ctx.restore();
         } else {
           const chomp = p.calmed ? 0 : Math.sin(worldTime * 12 + p.timingPhase) * 3;
-          ctx.font = '116px sans-serif';
+          ctx.font = '130px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('🐊', cx, py - 4 + chomp);
           ctx.restore();
@@ -977,9 +975,9 @@
 
         if (p.calmed) {
           const rewardLabel = p.rewardItem ? `😁 +1 ${p.rewardItem.emoji}` : '😁 Sauber!';
-          drawBadge(rewardLabel, cx, py - 118, '#dcfce7', '#166534');
+          drawBadge(rewardLabel, cx, py - 130, '#dcfce7', '#166534');
         } else {
-          drawBadge('Zahnseide [E] 🦷', cx, py - 118, '#ffe4e6', '#881337');
+          drawBadge('Zahnseide [E] 🦷', cx, py - 130, '#ffe4e6', '#881337');
         }
         continue;
       }
@@ -992,7 +990,7 @@
       const anchorY = py + shakeY;
 
       ctx.translate(anchorX, anchorY);
-      ctx.scale(1.55, 1.55);
+      ctx.scale(1.7, 1.7);
 
       if (!p.calmed && p.type === 'angry') {
         ctx.fillStyle = 'rgba(239,68,68,0.25)';
@@ -1037,11 +1035,11 @@
 
       if (p.calmed) {
         const rewardLabel = p.rewardItem ? `✓ +1 ${p.rewardItem.emoji} ${p.rewardItem.name}` : '✓ Erledigt!';
-        drawBadge(rewardLabel, anchorX, anchorY - 152, '#dcfce7', '#166534');
+        drawBadge(rewardLabel, anchorX, anchorY - 166, '#dcfce7', '#166534');
       } else if (p.type === 'angry') {
-        drawBadge('wütend [E] 💉', anchorX, anchorY - 152, '#fee2e2', '#991b1b');
+        drawBadge('wütend [E] 💉', anchorX, anchorY - 166, '#fee2e2', '#991b1b');
       } else {
-        drawBadge('lieb [F] 🍲', anchorX, anchorY - 152, '#fce7f3', '#9d174d');
+        drawBadge('lieb [F] 🍲', anchorX, anchorY - 166, '#fce7f3', '#9d174d');
       }
     }
   }
@@ -1051,23 +1049,23 @@
       ctx.save();
       ctx.textAlign = 'center';
       if (o.kind === 'bed') {
-        ctx.font = '96px sans-serif';
+        ctx.font = '112px sans-serif';
         ctx.fillText('🛏️', o.x + o.w / 2, o.y - 4);
       } else if (o.kind === 'walker') {
-        ctx.font = '82px sans-serif';
+        ctx.font = '96px sans-serif';
         ctx.fillText('🦯', o.x + o.w / 2, o.y - 4);
       } else if (o.kind === 'puddle') {
         ctx.fillStyle = '#38bdf8';
         ctx.beginPath();
-        ctx.ellipse(o.x + o.w / 2, o.y - 4, o.w / 2, 14, 0, 0, Math.PI * 2);
+        ctx.ellipse(o.x + o.w / 2, o.y - 4, o.w / 2, 16, 0, 0, Math.PI * 2);
         ctx.fill();
       } else if (o.kind === 'elephant') {
-        ctx.font = '112px sans-serif';
+        ctx.font = '128px sans-serif';
         ctx.fillText('🐘', o.x + o.w / 2, o.y - 6);
       } else if (o.kind === 'tiger') {
-        ctx.font = '116px sans-serif';
+        ctx.font = '132px sans-serif';
         ctx.fillText('🐅', o.x + o.w / 2, o.y - 6);
-        drawBadge('Hallo Tiger! 🐅', o.x + o.w / 2, o.y - 128, '#fef3c7', '#92400e');
+        drawBadge('Hallo Tiger! 🐅', o.x + o.w / 2, o.y - 144, '#fef3c7', '#92400e');
       }
       ctx.restore();
     }
@@ -1083,10 +1081,10 @@
     }
     ctx.globalAlpha = 1;
     for (const f of floats) {
-      ctx.font = 'bold 28px Fredoka, sans-serif';
+      ctx.font = 'bold 26px Fredoka, sans-serif';
       ctx.textAlign = 'center';
       ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 4;
       ctx.strokeText(f.text, f.x, f.y);
       ctx.fillStyle = f.color;
       ctx.fillText(f.text, f.x, f.y);
