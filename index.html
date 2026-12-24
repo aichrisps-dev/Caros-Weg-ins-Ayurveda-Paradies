@@ -125,27 +125,27 @@
     </div>
   </div>
 
-  <!-- AYURVEDA BELOHNUNGS-BANNER (ETWAS KLEINER) -->
-  <div id="ayurveda-banner" class="hidden absolute top-14 sm:top-16 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-2 border-slate-900 rounded-xl px-3.5 py-1 shadow-lg pointer-events-none z-10 flex items-center gap-2 whitespace-nowrap">
+  <!-- AYURVEDA BELOHNUNGS-BANNER (VERDECKT AUF DEM HANDY NICHTS MEHR) -->
+  <div id="ayurveda-banner" class="hidden absolute top-28 sm:top-20 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-2 border-slate-900 rounded-xl px-3.5 py-1 shadow-lg pointer-events-none z-10 flex items-center gap-2 whitespace-nowrap">
     <span id="banner-emoji" class="text-2xl leading-none">🌶️</span>
     <span id="banner-text" class="text-xs sm:text-sm font-black text-slate-900">+1 Ayurveda-Item: Chili!</span>
   </div>
 
-  <!-- TOUCH / ACTION BUTTONS (ALLE 3 IMMER SICHTBAR) -->
-  <div id="controls" class="hidden absolute bottom-3 left-3 right-3 flex items-stretch justify-between gap-2 z-10">
-    <button id="btn-jump" class="comic-btn flex-1 bg-sky-300 hover:bg-sky-200 text-slate-900 px-2 sm:px-5 py-2.5 sm:py-3 font-black text-xs sm:text-base flex items-center justify-center gap-1 whitespace-nowrap">
-      <span class="text-base sm:text-xl">⬆️</span>
-      <span>Springen</span>
+  <!-- TOUCH / ACTION BUTTONS (EXAKT 3 GLEICH GROSSE SPALTEN, NICHTS ABGESCHNITTEN) -->
+  <div id="controls" class="hidden absolute bottom-3 left-2.5 right-2.5 grid grid-cols-3 gap-1.5 sm:gap-2.5 z-10">
+    <button id="btn-jump" class="comic-btn w-full min-w-0 bg-sky-300 hover:bg-sky-200 text-slate-900 px-1 py-2.5 sm:py-3 font-black text-[11px] sm:text-base flex items-center justify-center gap-1">
+      <span class="text-sm sm:text-xl shrink-0">⬆️</span>
+      <span class="truncate">Springen</span>
     </button>
 
-    <button id="btn-feed" class="comic-btn flex-1 bg-pink-300 hover:bg-pink-200 text-slate-900 px-2 sm:px-5 py-2.5 sm:py-3 font-black text-xs sm:text-base flex items-center justify-center gap-1 whitespace-nowrap">
-      <span id="feed-icon" class="text-base sm:text-xl">🍲</span>
-      <span id="feed-label">Füttern</span>
+    <button id="btn-feed" class="comic-btn w-full min-w-0 bg-pink-300 hover:bg-pink-200 text-slate-900 px-1 py-2.5 sm:py-3 font-black text-[11px] sm:text-base flex items-center justify-center gap-1">
+      <span id="feed-icon" class="text-sm sm:text-xl shrink-0">🍲</span>
+      <span id="feed-label" class="truncate">Füttern</span>
     </button>
 
-    <button id="btn-syringe" class="comic-btn flex-1 bg-rose-300 hover:bg-rose-200 text-slate-900 px-2 sm:px-5 py-2.5 sm:py-3 font-black text-xs sm:text-base flex items-center justify-center gap-1 whitespace-nowrap">
-      <span id="syr-icon" class="text-base sm:text-xl">💉</span>
-      <span id="syr-label">Spritze</span>
+    <button id="btn-syringe" class="comic-btn w-full min-w-0 bg-rose-300 hover:bg-rose-200 text-slate-900 px-1 py-2.5 sm:py-3 font-black text-[11px] sm:text-base flex items-center justify-center gap-1">
+      <span id="syr-icon" class="text-sm sm:text-xl shrink-0">💉</span>
+      <span id="syr-label" class="truncate">Spritze</span>
     </button>
   </div>
 
@@ -157,7 +157,7 @@
       <p class="text-emerald-700 font-extrabold text-sm sm:text-base mb-4">Raus aus dem Dienstplan, rein ins Nirvana!</p>
 
       <div class="bg-slate-100 border-2 border-slate-900 rounded-2xl p-3.5 mb-5 text-left text-xs sm:text-sm font-bold text-slate-800 space-y-2">
-        <div>🏥 <b>Level 1:</b> Liebe Patienten <b>Füttern [F]</b> • Wütende <b>Spritzen [E]</b> • Über <b>Betten, Gehhilfen &amp; gewischten Boden Springen</b></div>
+        <div>🏥 <b>Level 1:</b> Liebe Patienten <b>Füttern [F]</b> • Wütende <b>Spritzen [E]</b> • Über <b>Betten, Rollatoren &amp; gewischten Boden Springen</b></div>
         <div>🚙 <b>Level 2 (Safari):</b> Elefanten ausweichen • Nashornvogel <b>Fernglas [F]</b> • Krokodil <b>Zahnseide [E]</b></div>
         <div>🎁 Für jede gelöste Aufgabe bekommst du ein <b>Ayurveda-Item!</b></div>
       </div>
@@ -649,8 +649,8 @@
       if (r < 0.4) {
         const hRand = Math.random();
         const kind = hRand < 0.65 ? 'bed' : (hRand < 0.9 ? 'walker' : 'puddle');
-        const w = kind === 'bed' ? 124 : (kind === 'walker' ? 68 : 112);
-        const h = kind === 'bed' ? 76 : (kind === 'walker' ? 76 : 24);
+        const w = kind === 'bed' ? 124 : (kind === 'walker' ? 76 : 112);
+        const h = kind === 'bed' ? 76 : (kind === 'walker' ? 78 : 24);
         obstacles.push({ x: VW + 60, y: GROUND_Y, w, h, kind, passed: false });
       } else {
         const pKind = Math.random() < 0.55 ? 'angry' : 'sweet';
@@ -843,290 +843,4 @@
       ctx.fillStyle = '#334155';
       ctx.fillRect(-11 + swing, -24, 9, 18);
       ctx.fillRect(2 - swing, -24, 9, 18);
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2;
-      ctx.fillRect(-14 + swing, -9, 16, 8);
-      ctx.strokeRect(-14 + swing, -9, 16, 8);
-      ctx.fillRect(-1 - swing, -9, 16, 8);
-      ctx.strokeRect(-1 - swing, -9, 16, 8);
-      ctx.fillStyle = '#0284c7';
-      ctx.fillRect(-13 + swing, -10, 12, 2);
-      ctx.fillRect(0 - swing, -10, 12, 2);
-    }
-
-    ctx.fillStyle = level === 1 ? '#0ea5e9' : '#f59e0b';
-    ctx.fillRect(-13, bodyY, 26, 30);
-
-    ctx.fillStyle = '#fde68a';
-    ctx.beginPath();
-    ctx.arc(0, headY, 15, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#facc15';
-    ctx.beginPath();
-    ctx.arc(0, headY - 4, 16, Math.PI, 0);
-    ctx.fill();
-    ctx.fillRect(-16, headY - 5, 8, 19);
-    ctx.fillRect(8, headY - 5, 8, 19);
-
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(-5, headY - 2, 3, 3);
-    ctx.fillRect(3, headY - 2, 3, 3);
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, headY + 3, 5, 0.2, Math.PI - 0.2);
-    ctx.stroke();
-
-    if (player.actionFlash > 0) {
-      ctx.font = '38px sans-serif';
-      ctx.fillText(player.actionEmoji, 24, headY - 6);
-    }
-    ctx.restore();
-  }
-
-  function drawPatients() {
-    for (const p of patients) {
-      const cx = p.x + p.w / 2;
-      const py = p.y;
-
-      if (p.type === 'bird') {
-        ctx.save();
-        const flap = Math.sin(worldTime * 14 + p.timingPhase) * 8;
-        ctx.font = '116px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('🦜', cx, py + flap);
-        if (p.calmed) {
-          const rewardLabel = p.rewardItem ? `✓ +1 ${p.rewardItem.emoji}` : '✓ Erspäht!';
-          drawBadge(rewardLabel, cx, py - 96 + flap, '#dcfce7', '#166534');
-        } else {
-          drawBadge('Nashornvogel [F] 🔭', cx, py - 98 + flap, '#fef9c3', '#0f172a');
-        }
-        ctx.restore();
-        continue;
-      }
-
-      if (p.type === 'croc') {
-        ctx.save();
-        const dx = Math.abs(cx - (player.x + player.w / 2));
-        const mouthWideOpen = (dx < 260 && !p.calmed) || (player.actionFlash > 0 && player.actionEmoji === '🦷');
-
-        if (mouthWideOpen) {
-          ctx.translate(cx, py - 46);
-          ctx.scale(1.32, 1.32);
-          ctx.fillStyle = '#15803d';
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.ellipse(22, 10, 48, 26, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = '#16a34a';
-          ctx.beginPath();
-          ctx.moveTo(-4, 10);
-          ctx.lineTo(-56, 26);
-          ctx.lineTo(-4, 30);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(-4, 0);
-          ctx.lineTo(-56, -34);
-          ctx.lineTo(-10, -24);
-          ctx.lineTo(10, -6);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = '#ef4444';
-          ctx.beginPath();
-          ctx.moveTo(-4, 6);
-          ctx.lineTo(-48, -22);
-          ctx.lineTo(-48, 22);
-          ctx.closePath();
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          for (let i = 0; i < 4; i++) {
-            const tx = -42 + i * 10;
-            ctx.beginPath();
-            ctx.moveTo(tx, -20 + i * 5);
-            ctx.lineTo(tx + 4, -8 + i * 3);
-            ctx.lineTo(tx + 8, -16 + i * 4);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(tx, 18 - i * 2);
-            ctx.lineTo(tx + 4, 8 - i * 1);
-            ctx.lineTo(tx + 8, 16 - i * 2);
-            ctx.fill();
-          }
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath(); ctx.arc(4, -22, 8, 0, Math.PI * 2); ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath(); ctx.arc(2, -22, 3, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-        } else {
-          const chomp = p.calmed ? 0 : Math.sin(worldTime * 12 + p.timingPhase) * 3;
-          ctx.font = '130px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('🐊', cx, py - 4 + chomp);
-          ctx.restore();
-        }
-
-        if (p.calmed) {
-          const rewardLabel = p.rewardItem ? `😁 +1 ${p.rewardItem.emoji}` : '😁 Sauber!';
-          drawBadge(rewardLabel, cx, py - 130, '#dcfce7', '#166534');
-        } else {
-          drawBadge('Zahnseide [E] 🦷', cx, py - 130, '#ffe4e6', '#881337');
-        }
-        continue;
-      }
-
-      // === PATIENTEN IM KRANKENHAUS (NOCH GRÖSSER) ===
-      ctx.save();
-      const shakeX = (!p.calmed && p.type === 'angry') ? Math.sin(worldTime * 42 + p.timingPhase) * 6 : 0;
-      const shakeY = (!p.calmed && p.type === 'angry') ? Math.cos(worldTime * 36 + p.timingPhase) * 4 : 0;
-      const anchorX = cx + shakeX;
-      const anchorY = py + shakeY;
-
-      ctx.translate(anchorX, anchorY);
-      ctx.scale(1.7, 1.7);
-
-      if (!p.calmed && p.type === 'angry') {
-        ctx.fillStyle = 'rgba(239,68,68,0.25)';
-        ctx.beginPath();
-        ctx.arc(0, -40, 42 + Math.sin(worldTime * 20) * 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(-9, -22, 7, 18);
-      ctx.fillRect(2, -22, 7, 18);
-      ctx.fillStyle = '#78350f';
-      ctx.fillRect(-12, -6, 12, 6);
-      ctx.fillRect(1, -6, 12, 6);
-
-      ctx.fillStyle = p.type === 'angry' ? '#ef4444' : '#f472b6';
-      ctx.fillRect(-13, -50, 26, 30);
-
-      const armWave = (!p.calmed && p.type === 'angry') ? Math.sin(worldTime * 30) * 14 : 0;
-      ctx.strokeStyle = p.type === 'angry' ? '#dc2626' : '#ec4899';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(-13, -42);
-      ctx.lineTo(-27, -36 - armWave);
-      ctx.moveTo(13, -42);
-      ctx.lineTo(27, -36 + armWave);
-      ctx.stroke();
-
-      ctx.fillStyle = '#fed7aa';
-      ctx.beginPath();
-      ctx.arc(0, -64, 14, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#cbd5e1';
-      ctx.beginPath();
-      ctx.arc(0, -68, 14, Math.PI, 0);
-      ctx.fill();
-
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(-5, -65, 3, 3);
-      ctx.fillRect(3, -65, 3, 3);
-      ctx.restore();
-
-      if (p.calmed) {
-        const rewardLabel = p.rewardItem ? `✓ +1 ${p.rewardItem.emoji} ${p.rewardItem.name}` : '✓ Erledigt!';
-        drawBadge(rewardLabel, anchorX, anchorY - 166, '#dcfce7', '#166534');
-      } else if (p.type === 'angry') {
-        drawBadge('wütend [E] 💉', anchorX, anchorY - 166, '#fee2e2', '#991b1b');
-      } else {
-        drawBadge('lieb [F] 🍲', anchorX, anchorY - 166, '#fce7f3', '#9d174d');
-      }
-    }
-  }
-
-  function drawObstacles() {
-    for (const o of obstacles) {
-      ctx.save();
-      ctx.textAlign = 'center';
-      if (o.kind === 'bed') {
-        ctx.font = '112px sans-serif';
-        ctx.fillText('🛏️', o.x + o.w / 2, o.y - 4);
-      } else if (o.kind === 'walker') {
-        ctx.font = '96px sans-serif';
-        ctx.fillText('🦯', o.x + o.w / 2, o.y - 4);
-      } else if (o.kind === 'puddle') {
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath();
-        ctx.ellipse(o.x + o.w / 2, o.y - 4, o.w / 2, 16, 0, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (o.kind === 'elephant') {
-        ctx.font = '128px sans-serif';
-        ctx.fillText('🐘', o.x + o.w / 2, o.y - 6);
-      } else if (o.kind === 'tiger') {
-        ctx.font = '132px sans-serif';
-        ctx.fillText('🐅', o.x + o.w / 2, o.y - 6);
-        drawBadge('Hallo Tiger! 🐅', o.x + o.w / 2, o.y - 144, '#fef3c7', '#92400e');
-      }
-      ctx.restore();
-    }
-  }
-
-  function drawEffects() {
-    for (const pt of particles) {
-      ctx.fillStyle = pt.color;
-      ctx.globalAlpha = Math.max(0, pt.life);
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    for (const f of floats) {
-      ctx.font = 'bold 26px Fredoka, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 4;
-      ctx.strokeText(f.text, f.x, f.y);
-      ctx.fillStyle = f.color;
-      ctx.fillText(f.text, f.x, f.y);
-    }
-  }
-
-  function gameLoop(ts) {
-    const dt = Math.min(0.05, (ts - lastTime) / 1000 || 0);
-    lastTime = ts;
-    update(dt);
-    ctx.clearRect(0, 0, VW, VH);
-    drawBackground();
-    drawObstacles();
-    drawPatients();
-    drawCaro();
-    drawEffects();
-    requestAnimationFrame(gameLoop);
-  }
-
-  // === INPUT ===
-  window.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); tryJump(); }
-    if (e.code === 'KeyF') triggerFeedAction();
-    if (e.code === 'KeyE') triggerSyringeAction();
-  });
-
-  document.getElementById('btn-start').addEventListener('click', () => startGame(false));
-  document.getElementById('btn-demo').addEventListener('click', () => startGame(true));
-  document.getElementById('btn-stop-demo').addEventListener('click', stopDemoAndReturn);
-  document.getElementById('btn-next-level').addEventListener('click', () => startLevel(2));
-  document.getElementById('btn-back-to-hospital').addEventListener('click', () => startLevel(1));
-  document.getElementById('btn-retry').addEventListener('click', () => startGame(false));
-  document.getElementById('btn-play-again').addEventListener('click', () => startGame(false));
-  document.getElementById('btn-jump').addEventListener('click', tryJump);
-  document.getElementById('btn-feed').addEventListener('click', triggerFeedAction);
-  document.getElementById('btn-syringe').addEventListener('click', triggerSyringeAction);
-
-  window.onload = () => {
-    lastTime = performance.now();
-    requestAnimationFrame(gameLoop);
-  };
-})();
-</script>
-</body>
-</html>
+      ctx.fillStyle = '#ffffff
